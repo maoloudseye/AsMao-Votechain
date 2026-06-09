@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block nav %}
+    <a href="/register" class="nav-btn">S'inscrire</a>
+{% endblock %}
+{% block content %}
+<div style="max-width:420px;margin:4rem auto;">
+    <div style="text-align:center;margin-bottom:2rem;">
+        <h1 style="font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;">
+            Bienvenu sur <span style="background:linear-gradient(135deg,#6c63ff,#ff6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AsMao Votechain</span>
+        </h1>
+        <p style="color:var(--accent3);margin-top:0.6rem;font-size:0.92rem;font-weight:500;letter-spacing:0.3px;">
+            Plateforme de vote en ligne sécurisé
+        </p>
+        <p style="color:var(--muted);margin-top:0.4rem;font-size:0.85rem;">Connectez-vous pour accéder au vote</p>
+    </div>
+    <div class="card">
+        <div class="card-title">Connexion</div>
+        {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+        <form method="POST">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="votre@email.com" required>
+            <label>Mot de passe</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+            <button class="btn btn-primary">Se connecter →</button>
+        </form>
+        <p style="text-align:center;margin-top:1.2rem;color:var(--muted);font-size:0.86rem;">
+            Pas de compte ? <a href="/register" style="color:var(--accent);text-decoration:none;">S'inscrire</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

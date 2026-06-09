@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width:600px;margin:0 auto;">
+    <div class="section-title">Voter</div>
+    <div class="card">
+        {% if deja_vote %}
+            <div class="alert alert-info">✅ Vous avez déjà voté pour cette élection.</div>
+        {% elif election %}
+            <div class="card-title">{{ election.titre }}</div>
+            {% if election.description %}
+            <p style="color:var(--muted);margin-bottom:1.5rem;font-size:0.9rem;">{{ election.description }}</p>
+            {% endif %}
+            {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+            <form method="POST">
+                {% for candidat in election.candidats %}
+                <div class="cand-card" onclick="selectCandidat(this, '{{ candidat.id }}')"
+                     style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1.2rem;margin-bottom:0.8rem;cursor:pointer;transition:all 0.2s;">
+                    <label style="display:flex;align-items:center;gap:1rem;cursor:pointer;text-transform:none;letter-spacing:0;">
+                        <input type="radio" name="candidat_id" value="{{ candidat.id }}"
+                               id="c{{ candidat.id }}"
+                               style="width:18px;height:18px;accent-color:var(--accent);margin:0;" required>
+                        <div>
+                            <div style="font-weight:600;font-size:1rem;">{{ candidat.nom }}</div>
+                            {% if candidat.description %}
+                            <div style="color:var(--muted);font-size:0.85rem;margin-top:0.2rem;">{{ candidat.description }}</div>
+                            {% endif %}
+                        </div>
+                    </label>
+                </div>
+                {% endfor %}
+                <button class="btn btn-success" style="width:100%;margin-top:1rem;padding:1rem;font-size:1rem;">
+                    ✅ Confirmer mon vote
+                </button>
+            </form>
+            <script>
+            function selectCandidat(el, id) {
+                document.querySelectorAll('.cand-card').forEach(c => {
+                    c.style.borderColor = 'var(--border)';
+                    c.style.background = 'var(--bg)';
+                });
+                el.style.borderColor = 'var(--accent)';
+                el.style.background = 'rgba(108,99,255,0.08)';
+                document.getElementById('c' + id).checked = true;
+            }
+            </script>
+        {% else %}
+            <div class="alert alert-warning">⏳ Aucune élection ouverte pour le moment.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block nav %}
+    <a href="/admin/candidats" class="nav-btn">Candidats</a>
+    <a href="/admin/electeurs" class="nav-btn">Électeurs</a>
+    <a href="/admin/resultats" class="nav-btn">Résultats</a>
+    <a href="/logout" class="nav-btn red">Déconnexion</a>
+{% endblock %}
+{% block content %}
+<div class="section-title">Dashboard</div>
+
+<!-- Stats Bootstrap row -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6c63ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+            <div class="stat-body">
+                <div class="stat-value" style="color:var(--accent);">{{ total_electeurs }}</div>
+                <div class="stat-label">Électeurs inscrits</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#43e97b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+            </div>
+            <div class="stat-body">
+                <div class="stat-value" style="color:var(--accent3);">{{ total_votes }}</div>
+                <div class="stat-label">Votes enregistrés</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon pink">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </div>
+            <div class="stat-body">
+                <div class="stat-value" style="color:var(--accent2);">{{ elections|length }}</div>
+                <div class="stat-label">Élections</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">Créer une élection</div>
+    <form method="POST" action="/admin/elections" style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
+        <div style="flex:2;min-width:180px;">
+            <input type="text" name="titre" placeholder="Titre de l'élection" style="margin:0;" required>
+        </div>
+        <div style="flex:2;min-width:180px;">
+            <input type="text" name="description" placeholder="Description (optionnel)" style="margin:0;">
+        </div>
+        <button class="btn btn-primary" style="width:auto;white-space:nowrap;padding:0.75rem 1.4rem;">+ Créer</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-title">Élections</div>
+    <table>
+        <thead>
+            <tr><th>Titre</th><th>Description</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for election in elections %}
+            <tr>
+                <td style="font-weight:500;">{{ election.titre }}</td>
+                <td style="color:var(--muted);">{{ election.description or '—' }}</td>
+                <td>
+                    {% if election.ouverte %}
+                        <span class="badge badge-open"><span class="dot"></span>Ouverte</span>
+                    {% else %}
+                        <span class="badge badge-closed">Fermée</span>
+                    {% endif %}
+                </td>
+                <td style="display:flex;gap:0.5rem;">
+                    <a href="/admin/elections/{{ election.id }}/toggle"
+                       class="btn btn-sm {% if election.ouverte %}btn-danger{% else %}btn-success{% endif %}">
+                        {% if election.ouverte %}Fermer{% else %}Ouvrir{% endif %}
+                    </a>
+                    <a href="/admin/elections/{{ election.id }}/delete"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Supprimer cette élection ?')">Supprimer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

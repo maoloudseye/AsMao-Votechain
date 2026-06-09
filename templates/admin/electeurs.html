@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block nav %}
+    <a href="/admin/" class="nav-btn">Dashboard</a>
+    <a href="/admin/candidats" class="nav-btn">Candidats</a>
+    <a href="/admin/resultats" class="nav-btn">Résultats</a>
+    <a href="/logout" class="nav-btn red">Déconnexion</a>
+{% endblock %}
+{% block content %}
+<div class="section-title">Électeurs inscrits</div>
+<div class="card">
+    <div class="card-title">{{ electeurs|length }} électeur(s) au total</div>
+    <table>
+        <thead>
+            <tr><th>Nom</th><th>Email</th><th>Inscrit le</th><th>Statut vote</th></tr>
+        </thead>
+        <tbody>
+            {% for e in electeurs %}
+            <tr>
+                <td style="font-weight:500;">{{ e.nom }}</td>
+                <td style="color:var(--muted);">{{ e.email }}</td>
+                <td style="color:var(--muted);">{{ e.created_at.strftime('%d/%m/%Y') if e.created_at else '—' }}</td>
+                <td>
+                    {% if e.votes %}
+                        <span class="badge badge-voted">✅ Voté</span>
+                    {% else %}
+                        <span class="badge badge-pending">⏳ En attente</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

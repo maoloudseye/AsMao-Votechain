@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block nav %}{% endblock %}
+{% block content %}
+<div style="max-width:480px;margin:4rem auto;text-align:center;">
+    <div class="card">
+        <div style="font-size:4rem;margin-bottom:1rem;">✅</div>
+        <h2 style="font-family:'Syne',sans-serif;color:var(--accent3);margin-bottom:1rem;font-size:1.8rem;">Vote enregistré !</h2>
+        <p style="color:var(--muted);margin-bottom:2rem;line-height:1.6;">
+            Votre vote a été chiffré et enregistré dans la blockchain de manière anonyme et immuable.
+        </p>
+        <div style="background:var(--bg);border-radius:12px;padding:1.2rem;margin-bottom:2rem;text-align:left;border:1px solid var(--border);">
+            <div style="color:var(--accent3);font-size:0.9rem;margin-bottom:0.5rem;">✓ Vote chiffré (AES-256)</div>
+            <div style="color:var(--accent3);font-size:0.9rem;margin-bottom:0.5rem;">✓ Enregistré dans la blockchain</div>
+            <div style="color:var(--accent3);font-size:0.9rem;">✓ Anonymat garanti</div>
+        </div>
+        <a href="/logout" class="btn btn-primary" style="width:auto;padding:0.8rem 2.5rem;">Se déconnecter</a>
+    </div>
+</div>
+{% endblock %}

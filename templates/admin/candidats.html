@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block nav %}
+    <a href="/admin/" class="nav-btn">Dashboard</a>
+    <a href="/admin/electeurs" class="nav-btn">Électeurs</a>
+    <a href="/admin/resultats" class="nav-btn">Résultats</a>
+    <a href="/logout" class="nav-btn red">Déconnexion</a>
+{% endblock %}
+{% block content %}
+<div class="section-title">Candidats</div>
+<div class="grid">
+    <div class="card">
+        <div class="card-title">Ajouter un candidat</div>
+        <form method="POST">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="Ex: Astou Mbacke" required>
+            <label>Description / Slogan</label>
+            <input type="text" name="description" placeholder="Programme ou slogan">
+            <label>Élection</label>
+            <select name="election_id">
+                {% for election in elections %}
+                <option value="{{ election.id }}">{{ election.titre }}</option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-primary">Ajouter le candidat</button>
+        </form>
+    </div>
+    <div class="card">
+        <div class="card-title">Liste des candidats</div>
+        <table>
+            <thead><tr><th>Nom</th><th>Élection</th><th></th></tr></thead>
+            <tbody>
+                {% for candidat in candidats %}
+                <tr>
+                    <td>
+                        <div style="font-weight:500;">{{ candidat.nom }}</div>
+                        {% if candidat.description %}
+                        <div style="color:var(--muted);font-size:0.8rem;">{{ candidat.description }}</div>
+                        {% endif %}
+                    </td>
+                    <td style="color:var(--muted);">{{ candidat.election.titre if candidat.election else '—' }}</td>
+                    <td>
+                        <a href="/admin/candidats/{{ candidat.id }}/delete"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Supprimer ?')">🗑</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AsMao Votechain</title>
+    <link href="{{ url_for('static', filename='../bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #12121a;
+            --border: #1e1e2e;
+            --accent: #6c63ff;
+            --accent2: #ff6584;
+            --accent3: #43e97b;
+            --text: #e8e8f0;
+            --muted: #6b6b8a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            background-image: radial-gradient(ellipse at 20% 20%, #1a1040 0%, transparent 50%),
+                              radial-gradient(ellipse at 80% 80%, #0d1a2e 0%, transparent 50%);
+        }
+        header {
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,15,0.92);
+        }
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        .logo-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            -webkit-text-fill-color: var(--muted);
+        }
+        nav { display: flex; gap: 0.4rem; align-items: center; }
+        .nav-btn {
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.83rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-btn:hover { background: var(--accent); border-color: var(--accent); color: white; }
+        .nav-btn.red { border-color: var(--accent2); color: var(--accent2); }
+        .nav-btn.red:hover { background: var(--accent2); color: white; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.6rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        .card:hover { border-color: rgba(108,99,255,0.4); }
+        .card-title {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+        }
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 1.4rem;
+            background: linear-gradient(var(--accent), var(--accent2));
+            border-radius: 2px;
+        }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        @media (max-width: 768px) { .grid, .grid3 { grid-template-columns: 1fr; } }
+        label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 1rem;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        select option { background: var(--card); }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #8b80ff);
+            color: white;
+            width: 100%;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(108,99,255,0.4); color: white; }
+        .btn-success { background: linear-gradient(135deg, var(--accent3), #38d668); color: #0a2a0a; font-weight: 600; }
+        .btn-danger { background: linear-gradient(135deg, var(--accent2), #ff4365); color: white; }
+        .btn-sm { padding: 0.32rem 0.85rem; font-size: 0.76rem; width: auto; border-radius: 8px; }
+        .btn-secondary { background: var(--border); color: var(--muted); }
+        .alert { padding: 0.85rem 1.1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.88rem; }
+        .alert-error { background: #2e0d15; border: 1px solid var(--accent2); color: var(--accent2); }
+        .alert-info { background: #0d1a2e; border: 1px solid var(--accent); color: var(--accent); }
+        .alert-success { background: #0d2e1a; border: 1px solid var(--accent3); color: var(--accent3); }
+        .alert-warning { background: #2e1f0d; border: 1px solid #f0a500; color: #f0a500; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 0.65rem 1rem; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+        td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+        tr:last-child td { border-bottom: none; }
+        .badge { padding: 0.2rem 0.65rem; border-radius: 50px; font-size: 0.7rem; font-weight: 500; }
+        .badge-open { background: rgba(67,233,123,0.15); color: var(--accent3); }
+        .badge-closed { background: rgba(107,107,138,0.15); color: var(--muted); }
+        .badge-voted { background: rgba(67,233,123,0.15); color: var(--accent3); }
+        .badge-pending { background: rgba(107,107,138,0.15); color: var(--muted); }
+        .badge-admin { background: rgba(108,99,255,0.15); color: var(--accent); }
+        .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); display: inline-block; margin-right: 5px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        /* Stats dashboard Bootstrap-style */
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.4rem 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            transition: border-color 0.2s;
+        }
+        .stat-card:hover { border-color: rgba(108,99,255,0.4); }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .stat-icon.purple { background: rgba(108,99,255,0.15); }
+        .stat-icon.green  { background: rgba(67,233,123,0.15); }
+        .stat-icon.pink   { background: rgba(255,101,132,0.15); }
+        .stat-body {}
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div>
+        <a href="/" class="logo">AsMao Votechain</a>
+        <span class="logo-sub">Plateforme de vote en ligne</span>
+    </div>
+    <nav>{% block nav %}
+        <a href="/vote" class="nav-btn">Voter</a>
+        <a href="/logout" class="nav-btn red">Déconnexion</a>
+    {% endblock %}</nav>
+</header>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+<script src="{{ url_for('static', filename='../bootstrap/bootstrap.min.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block nav %}
+    <a href="/admin/" class="nav-btn">Dashboard</a>
+    <a href="/admin/candidats" class="nav-btn">Candidats</a>
+    <a href="/admin/electeurs" class="nav-btn">Électeurs</a>
+    <a href="/logout" class="nav-btn red">Déconnexion</a>
+{% endblock %}
+{% block content %}
+<div class="section-title">Résultats</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="card-title" style="margin:0;">Intégrité blockchain</div>
+        {% if chain_valide %}
+            <span class="badge badge-open">✓ Valide</span>
+        {% else %}
+            <span class="badge" style="background:rgba(255,101,132,0.15);color:var(--accent2);">⚠ Compromise</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <div class="card-title">Votes par candidat</div>
+        {% if resultats %}
+            {% set max_votes = resultats[0][1] if resultats[0][1] > 0 else 1 %}
+            {% for r in resultats %}
+            <div style="margin-bottom:1.2rem;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+                    <span style="font-weight:500;font-size:0.9rem;">
+                        {% if loop.index == 1 %}{% elif loop.index == 2 %}{% elif loop.index == 3 %}{% else %}{{ loop.index }}{% endif %}
+                        {{ r[0] }}
+                    </span>
+                    <span style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent3);">{{ r[1] }}</span>
+                </div>
+                <div style="background:var(--border);border-radius:50px;height:7px;overflow:hidden;">
+                    <div style="width:{{ ((r[1] / max_votes) * 100)|int }}%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:50px;"></div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-warning">Aucun vote enregistré.</div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-title">Blockchain — {{ chain|length }} bloc(s)</div>
+        <div style="max-height:380px;overflow-y:auto;">
+            {% for bloc in chain %}
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0.8rem;margin-bottom:0.6rem;">
+                <div style="font-family:'Syne',sans-serif;font-weight:600;color:var(--accent);font-size:0.85rem;margin-bottom:0.3rem;">
+                    Bloc #{{ bloc.index }}
+                </div>
+                <div style="font-size:0.72rem;color:var(--muted);">Hash&nbsp;: {{ bloc.hash[:38] }}...</div>
+                <div style="font-size:0.72rem;color:var(--muted);">Prev&nbsp;&nbsp;: {{ bloc.previous_hash[:38] }}...</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
